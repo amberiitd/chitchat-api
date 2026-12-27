@@ -1,10 +1,7 @@
 package com.namber.chitchat.service;
 
 import com.namber.chitchat.dao.MessageRepo;
-import com.namber.chitchat.model.Action;
-import com.namber.chitchat.model.Message;
-import com.namber.chitchat.model.MessageQuery;
-import com.namber.chitchat.model.OutputMessage;
+import com.namber.chitchat.model.*;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -101,6 +98,16 @@ public class MessageService {
 
         MessageQuery pQuery = new MessageQuery();
         pQuery.setUsername(user.getUsername());
+        pQuery.setFrom(msg.getFrom());
+        pQuery.setTimestamp(msg.getParentId());
+        pQuery.setCount(1);
+
+        return mapper.map(msgRepo.fetchMessages(pQuery).get(0), OutputMessage.class);
+    }
+
+    public OutputMessage getMonocastParent(InputMessage msg){
+        MessageQuery pQuery = new MessageQuery();
+        pQuery.setUsername(msg.getTo());
         pQuery.setFrom(msg.getFrom());
         pQuery.setTimestamp(msg.getParentId());
         pQuery.setCount(1);

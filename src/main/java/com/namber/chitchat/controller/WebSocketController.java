@@ -41,7 +41,7 @@ public class WebSocketController {
     public void sentoUser(SimpMessageHeaderAccessor sha, @Payload InputMessage inMsg){
         OutputMessage outMsg = mapper.map(inMsg, OutputMessage.class);
         if (outMsg.getParentId() > 0){
-            outMsg.setParent(messageService.getParent(outMsg));
+            outMsg.setParent(messageService.getMonocastParent(inMsg));
         }
         this.simpMessagingTemplate.convertAndSendToUser(inMsg.getTo(), "/queue/msg", outMsg);
 
